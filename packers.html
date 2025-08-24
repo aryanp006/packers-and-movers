@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EliteMove - Premium Moving Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+        
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .font-sans { font-family: 'Inter', sans-serif; }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 50%, #475569 100%);
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .elegant-border {
+            position: relative;
+        }
+        
+        .elegant-border::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #d4af37, #f4d03f, #d4af37);
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Navigation -->
+    <nav class="fixed w-full top-0 z-50 glass-effect">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex justify-between items-center h-20">
+                <div class="font-serif text-3xl font-bold text-white">
+                    EliteMove
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-white/80 hover:text-white transition-colors">Home</a>
+                    <a href="#services" class="text-white/80 hover:text-white transition-colors">Services</a>
+                    <a href="#about" class="text-white/80 hover:text-white transition-colors">About</a>
+                    <a href="#contact" class="text-white/80 hover:text-white transition-colors">Contact</a>
+                    <button onclick="openQuoteModal()" class="bg-gradient-to-r from-yellow-400 to-yellow-500 text-gray-900 px-6 py-2 rounded-full font-medium hover:from-yellow-300 hover:to-yellow-400 transition-all">
+                        Get Quote
+                    </button>
+                </div>
+                
+                <button onclick="toggleMobileMenu()" class="md:hidden text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="md:hidden bg-slate-800 transform -translate-x-full transition-transform duration-300">
+            <div class="px-6 py-8 space-y-4">
+                <a href="#home" onclick="toggleMobileMenu()" class="block text-white py-2">Home</a>
+                <a href="#services" onclick="toggleMobileMenu()" class="block text-white py-2">Services</a>
+                <a href="#about" onclick="toggleMobileMenu()" class="block text-white py-2">About</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="block text-white py-2">Contact</a>
+                <button onclick="openQuoteModal(); toggleMobileMenu();" class="w-full bg-gradient-to-r from-yellow-400 to-yellow-500 text-gray-900 px-6 py-3 rounded-full font-medium">
+                    Get Quote
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center px-6">
+        <div class="max-w-6xl mx-auto w-full">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="text-white fade-in">
+                    <h1 class="font-serif text-6xl lg:text-7xl font-bold mb-6 leading-tight">
+                        Luxury Moving
+                        <span class="text-yellow-400">Redefined</span>
+                    </h1>
+                    <p class="text-xl text-gray-300 mb-8 leading-relaxed">
+                        Experience the pinnacle of moving excellence with our white-glove service. 
+                        Every detail meticulously handled, every expectation exceeded.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button onclick="openQuoteModal()" class="bg-gradient-to-r from-yellow-400 to-yellow-500 text-gray-900 px-8 py-4 rounded-full font-semibold hover:from-yellow-300 hover:to-yellow-400 transition-all">
+                            Request Consultation
+                        </button>
+                        <button onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})" class="border-2 border-white/30 text-white px-8 py-4 rounded-full font-semibold hover:bg-white/10 transition-all">
+                            Call (555) 123-MOVE
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="text-center lg:text-right">
+                    <div class="floating text-8xl mb-8">🏛️</div>
+                    <div class="glass-effect rounded-3xl p-8 inline-block">
+                        <h3 class="font-serif text-2xl font-semibold text-white mb-6">Premium Guarantee</h3>
+                        <div class="space-y-4 text-gray-200">
+                            <div class="flex items-center justify-center lg:justify-start">
+                                <span class="text-yellow-400 mr-3 text-xl">✦</span>
+                                <span>Fully Licensed & Insured</span>
+                            </div>
+                            <div class="flex items-center justify-center lg:justify-start">
+                                <span class="text-yellow-400 mr-3 text-xl">✦</span>
+                                <span>White Glove Service</span>
+                            </div>
+                            <div class="flex items-center justify-center lg:justify-start">
+                                <span class="text-yellow-400 mr-3 text-xl">✦</span>
+                                <span>Damage-Free Promise</span>
+                            </div>
+                            <div class="flex items-center justify-center lg:justify-start">
+                                <span class="text-yellow-400 mr-3 text-xl">✦</span>
+                                <span>Concierge Support</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 px-6 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="font-serif text-5xl font-bold text-gray-900 mb-6">Exclusive Services</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-yellow-400 to-yellow-500 mx-auto mb-6"></div>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Tailored moving solutions designed for discerning clients who demand excellence
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card-hover bg-white rounded-3xl p-8 shadow-lg elegant-border">
+                    <div class="text-5xl mb-6 text-center">🏰</div>
+                    <h3 class="font-serif text-2xl font-semibold text-gray-900 mb-4 text-center">Residential Elite</h3>
+                    <p class="text-gray-600 text-center mb-6">Premium home relocations with personalized service and attention to every detail.</p>
+                    <div class="text-center">
+                        <span class="inline-block bg-yellow-100 text-yellow-800 px-4 py-2 rounded-full text-sm font-medium">White Glove</span>
+                    </div>
+                </div>
+                
+                <div class="card-hover bg-white rounded-3xl p-8 shadow-lg elegant-border">
+                    <div class="text-5xl mb-6 text-center">🏢</div>
+                    <h3 class="font-serif text-2xl font-semibold text-gray-900 mb-4 text-center">Corporate Relocation</h3>
+                    <p class="text-gray-600 text-center mb-6">Executive office moves with minimal disruption and maximum efficiency.</p>
+                    <div class="text-center">
+                        <span class="inline-block bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-medium">Executive</span>
+                    </div>
+                </div>
+                
+                <div class="card-hover bg-white rounded-3xl p-8 shadow-lg elegant-border">
+                    <div class="text-5xl mb-6 text-center">🌍</div>
+                    <h3 class="font-serif text-2xl font-semibold text-gray-900 mb-4 text-center">International</h3>
+                    <p class="text-gray-600 text-center mb-6">Global relocations with customs expertise and worldwide network.</p>
+                    <div class="text-center">
+                        <span class="inline-block bg-purple-100 text-purple-800 px-4 py-2 rounded-full text-sm font-medium">Global</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-6 bg-gray-900 text-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="font-serif text-5xl font-bold mb-8">Crafting Excellence Since 2005</h2>
+                    <p class="text-xl text-gray-300 mb-8 leading-relaxed">
+                        EliteMove represents the pinnacle of luxury moving services. Our heritage of excellence 
+                        spans nearly two decades, serving distinguished clients who expect nothing less than perfection.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-8 mb-8">
+                        <div class="text-center">
+                            <div class="font-serif text-4xl font-bold text-yellow-400 mb-2">2,500+</div>
+                            <div class="text-gray-400">Elite Moves</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="font-serif text-4xl font-bold text-yellow-400 mb-2">100%</div>
+                            <div class="text-gray-400">Satisfaction</div>
+                        </div>
+                    </div>
+                    
+                    <button onclick="openQuoteModal()" class="bg-gradient-to-r from-yellow-400 to-yellow-500 text-gray-900 px-8 py-4 rounded-full font-semibold hover:from-yellow-300 hover:to-yellow-400 transition-all">
+                        Experience Excellence
+                    </button>
+                </div>
+                
+                <div class="glass-effect rounded-3xl p-8">
+                    <h3 class="font-serif text-3xl font-semibold mb-8 text-center">Client Testimonials</h3>
+                    <div class="space-y-8">
+                        <div class="text-center">
+                            <div class="text-yellow-400 text-2xl mb-4">★★★★★</div>
+                            <p class="text-gray-300 mb-4 italic">"Absolutely flawless service. They treated our belongings like precious artifacts."</p>
+                            <p class="text-yellow-400 font-medium">— Victoria Sterling</p>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="text-yellow-400 text-2xl mb-4">★★★★★</div>
+                            <p class="text-gray-300 mb-4 italic">"The most professional moving experience we've ever had. Worth every penny."</p>
+                            <p class="text-yellow-400 font-medium">— James Wellington</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-6 bg-white">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="font-serif text-5xl font-bold text-gray-900 mb-6">Begin Your Journey</h2>
+            <div class="w-24 h-1 bg-gradient-to-r from-yellow-400 to-yellow-500 mx-auto mb-8"></div>
+            <p class="text-xl text-gray-600 mb-12">
+                Ready to experience the finest in moving services? Let's discuss your requirements.
+            </p>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <div class="text-center">
+                    <div class="bg-gray-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">📞</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-semibold mb-2">Concierge Line</h3>
+                    <p class="text-gray-600">(555) 123-MOVE</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="bg-gray-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">✉️</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-semibold mb-2">Private Email</h3>
+                    <p class="text-gray-600">concierge@elitemove.com</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="bg-gray-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl">📍</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-semibold mb-2">Showroom</h3>
+                    <p class="text-gray-600">Manhattan, NY</p>
+                </div>
+            </div>
+            
+            <button onclick="openQuoteModal()" class="bg-gradient-to-r from-yellow-400 to-yellow-500 text-gray-900 px-12 py-4 rounded-full font-semibold text-lg hover:from-yellow-300 hover:to-yellow-400 transition-all">
+                Schedule Consultation
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16 px-6">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="font-serif text-3xl font-bold mb-8">EliteMove</div>
+            <p class="text-gray-400 mb-8 max-w-2xl mx-auto">
+                Redefining luxury moving services with unparalleled attention to detail and commitment to excellence.
+            </p>
+            <div class="border-t border-gray-800 pt-8">
+                <p class="text-gray-500">&copy; 2024 EliteMove. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Quote Modal -->
+    <div id="quoteModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full">
+            <div class="p-8">
+                <div class="text-center mb-8">
+                    <h2 class="font-serif text-3xl font-bold text-gray-900 mb-2">Request Consultation</h2>
+                    <div class="w-16 h-1 bg-gradient-to-r from-yellow-400 to-yellow-500 mx-auto"></div>
+                </div>
+                
+                <form class="space-y-6" onsubmit="handleQuoteForm(event)">
+                    <div>
+                        <input type="text" required placeholder="Full Name" class="w-full px-6 py-4 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-yellow-400 focus:border-transparent">
+                    </div>
+                    
+                    <div>
+                        <input type="email" required placeholder="Email Address" class="w-full px-6 py-4 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-yellow-400 focus:border-transparent">
+                    </div>
+                    
+                    <div>
+                        <input type="tel" required placeholder="Phone Number" class="w-full px-6 py-4 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-yellow-400 focus:border-transparent">
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <input type="text" required placeholder="Moving From" class="px-6 py-4 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-yellow-400 focus:border-transparent">
+                        <input type="text" required placeholder="Moving To" class="px-6 py-4 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-yellow-400 focus:border-transparent">
+                    </div>
+                    
+                    <div>
+                        <select class="w-full px-6 py-4 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-yellow-400 focus:border-transparent">
+                            <option>Select Service Type</option>
+                            <option>Residential Elite</option>
+                            <option>Corporate Relocation</option>
+                            <option>International Move</option>
+                        </select>
+                    </div>
+                    
+                    <div class="flex gap-4">
+                        <button type="submit" class="flex-1 bg-gradient-to-r from-yellow-400 to-yellow-500 text-gray-900 py-4 rounded-2xl font-semibold hover:from-yellow-300 hover:to-yellow-400 transition-all">
+                            Request Quote
+                        </button>
+                        <button type="button" onclick="closeQuoteModal()" class="px-6 py-4 border border-gray-200 rounded-2xl text-gray-600 hover:bg-gray-50 transition-colors">
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="mt-6 p-4 bg-yellow-50 border border-yellow-200 rounded-2xl">
+                    <p class="text-sm text-yellow-800 text-center">
+                        <strong>Demo:</strong> This is a sample form for demonstration purposes.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('-translate-x-full');
+        }
+
+        function openQuoteModal() {
+            const modal = document.getElementById('quoteModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeQuoteModal() {
+            const modal = document.getElementById('quoteModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }
+
+        function handleQuoteForm(event) {
+            event.preventDefault();
+            alert('Thank you for your interest! Our concierge team will contact you within 2 hours to discuss your premium moving needs.');
+            closeQuoteModal();
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Close modals when clicking outside
+        document.getElementById('quoteModal').addEventListener('click', function(event) {
+            if (event.target === this) closeQuoteModal();
+        });
+
+        // Add scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationDelay = '0.2s';
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card-hover').forEach(el => observer.observe(el));
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97403293b58d59b2',t:'MTc1NjAxMDY5OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
